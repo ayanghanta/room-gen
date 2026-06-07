@@ -7,16 +7,24 @@ import {
   PiImagesBold,
 } from "react-icons/pi";
 
-function DesignPreviewArea() {
+function DesignPreviewArea({ genImage }) {
   return (
     <section className="flex-1 p-8 flex flex-col gap-6 overflow-y-auto bg-[#FBFBFC]">
       <div className="w-full max-w-4xl mx-auto aspect-video bg-white border border-slate-200 rounded-3xl flex items-center justify-center relative overflow-hidden shadow-sm">
-        <div className="text-center space-y-3">
-          <PiImagesBold size={40} className="text-slate-100 mx-auto" />
-          <p className="text-[10px] font-bold text-slate-300 uppercase tracking-[0.2em]">
-            Canvas Ready
-          </p>
-        </div>
+        {genImage ? (
+          <img
+            src={genImage}
+            alt="Generated room design"
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <div className="text-center space-y-3">
+            <PiImagesBold size={40} className="text-slate-100 mx-auto" />
+            <p className="text-[10px] font-bold text-slate-300 uppercase tracking-[0.2em]">
+              Canvas Ready
+            </p>
+          </div>
+        )}
 
         <div className="absolute top-6 right-6 flex gap-2">
           <button className="p-3 bg-white/80 backdrop-blur-md border border-slate-200 text-[#064E3B] rounded-xl cursor-pointer hover:bg-white transition-all">
