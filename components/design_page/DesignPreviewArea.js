@@ -7,13 +7,17 @@ import {
   PiImagesBold,
 } from "react-icons/pi";
 
-function DesignPreviewArea({ genImage }) {
+function DesignPreviewArea({ genImages }) {
+  const latestImageSet = genImages.at(-1);
+
+  const { image } = latestImageSet || {};
+
   return (
     <section className="flex-1 p-8 flex flex-col gap-6 overflow-y-auto bg-[#FBFBFC]">
       <div className="w-full max-w-4xl mx-auto aspect-video bg-white border border-slate-200 rounded-3xl flex items-center justify-center relative overflow-hidden shadow-sm">
-        {genImage ? (
+        {image ? (
           <img
-            src={genImage}
+            src={image}
             alt="Generated room design"
             className="w-full h-full object-cover"
           />
@@ -34,7 +38,9 @@ function DesignPreviewArea({ genImage }) {
 
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-white border border-slate-200 px-4 py-2 rounded-2xl flex items-center gap-4 text-xs font-bold text-[#064E3B] shadow-sm">
           <PiCaretLeftBold className="cursor-pointer opacity-30 hover:opacity-100" />
-          <span className="font-mono tracking-tighter italic">01 / 01</span>
+          <span className="font-mono tracking-tighter italic">
+            {genImages.length} / {genImages.length}
+          </span>
           <PiCaretRightBold className="cursor-pointer opacity-30 hover:opacity-100" />
         </div>
       </div>

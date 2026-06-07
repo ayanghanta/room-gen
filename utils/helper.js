@@ -1,3 +1,5 @@
+import { v4 as uuidv4 } from "uuid";
+
 export function base64ToBlobUrl(base64) {
   const byteCharacters = atob(base64);
   const byteArrays = [];
@@ -11,4 +13,12 @@ export function base64ToBlobUrl(base64) {
   });
 
   return URL.createObjectURL(blob);
+}
+
+export function generateDesignSet({ image, customPromt }) {
+  return {
+    setId: uuidv4(),
+    image,
+    customPromt: customPromt || "",
+  };
 }

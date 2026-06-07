@@ -11,24 +11,9 @@ import toast from "react-hot-toast";
 import { generateNewDesignAction } from "@/actions/generateNewDesignAction";
 import ButtonLoader from "../buttons/ButtonLoader";
 import { readPreImageAction } from "@/actions/readPreImageAction";
-// import { base64ToBlobUrl } from "@/utils/helper";
-function base64ToBlobUrl(base64) {
-  const cleanBase64 = base64.replace(/^data:image\/\w+;base64,/, "");
+import { uploadImageToBucketAction } from "@/actions/uploadImageToBucketAction";
 
-  const byteCharacters = atob(cleanBase64);
-
-  const byteNumbers = new Array(byteCharacters.length);
-
-  for (let i = 0; i < byteCharacters.length; i++) {
-    byteNumbers[i] = byteCharacters.charCodeAt(i);
-  }
-
-  const blob = new Blob([new Uint8Array(byteNumbers)], { type: "image/png" });
-
-  return URL.createObjectURL(blob);
-}
-
-function DesignControlSection({ setGenImage }) {
+function DesignControlSection({ setGenImage, updateGenImageSet }) {
   const [baseImage, setBaseImage] = useState(null);
   const [selectedRoomType, setSelectedRoomType] = useState(ROOM_TYPES[0]);
   const [selectedRoomAesthetic, setSelectedRoomAesthetic] = useState(
@@ -52,10 +37,17 @@ function DesignControlSection({ setGenImage }) {
       if (!res.success) return toast.error(res.message);
 
       const { image } = res;
-      setGenImage(image);
-      // const boldUrl = base64ToBlobUrl(image);
+      const setId = setGenImage(image);
 
-      // setBaseImage(boldUrl);
+      const uploadRes = await uploadImageToBucketAction({
+        base64Image: image,
+      });
+
+      // console.log("Upload", uploadRes);
+
+      if (!uploadRes.success) return toast.error(uploadRes.message);
+
+      updateGenImageSet({ setId, imageUrl: uploadRes.photoUrl });
     } catch (err) {
     } finally {
       setIsGenerating(false);
