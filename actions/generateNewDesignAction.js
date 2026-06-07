@@ -13,8 +13,6 @@ export async function generateNewDesignAction(formData) {
     const roomAesthetic = formData.get("roomAsethetic");
     const roomColorTone = formData.get("roomColorTone");
 
-    console.log(process.env.GEMINI_API_KEY);
-
     // console.log({ imageFile, roomType, roomAesthetic, roomColorTone });
 
     if (!imageFile) throw new Error("Please provide your image!");
