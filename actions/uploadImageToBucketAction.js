@@ -42,12 +42,8 @@ export async function uploadImageToBucketAction({ base64Image }) {
 
     return { success: true, photoUrl: publicUrl };
   } catch (err) {
-    // console.log(err.message);
-    console.error(JSON.stringify(err, null, 2));
-    console.error("FULL ERROR:", err);
-    console.error("NAME:", err?.name);
-    console.error("MESSAGE:", err?.message);
-    console.error("STACK:", err?.stack);
+    console.log(err.message);
+
     return {
       success: false,
       message: "Image upload failed — try again in a moment.",

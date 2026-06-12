@@ -15,8 +15,9 @@ export function base64ToBlobUrl(base64) {
   return URL.createObjectURL(blob);
 }
 
-export function generateDesignSet({ image, customPromt }) {
+export function generateDesignSet({ baseImage, image, customPromt }) {
   return {
+    baseImage,
     setId: uuidv4(),
     image,
     customPromt: customPromt || "",

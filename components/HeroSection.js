@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PiGraphBold, PiLightbulbBold, PiMagicWandBold } from "react-icons/pi";
 
 function HeroSection() {
@@ -19,9 +20,11 @@ function HeroSection() {
             designer furniture.
           </p>
           <div className="flex items-center gap-6">
-            <button className="bg-emerald-500 text-white font-black px-10 py-5 rounded-[20px] hover:scale-105 transition-transform uppercase tracking-widest text-sm shadow-xl shadow-emerald-500/30 flex items-center gap-3">
-              <PiMagicWandBold size={20} /> Start Rendering
-            </button>
+            <Link href="/dashboard">
+              <button className="bg-emerald-500 text-white font-black px-10 py-5 rounded-[20px] hover:scale-105 transition-transform uppercase tracking-widest text-sm shadow-xl shadow-emerald-500/30 flex items-center gap-3 cursor-pointer">
+                <PiMagicWandBold size={20} /> Start Rendering
+              </button>
+            </Link>
             <div className="text-left">
               <p className="text-xl font-black text-[#064E3B] flex items-center gap-2">
                 <PiGraphBold className="text-lime-600" /> 12.5k+

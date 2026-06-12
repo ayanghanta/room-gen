@@ -31,7 +31,7 @@ function MainNav() {
           <PiLayoutBold size={18} /> Styles
         </Link>
         <Link
-          href="#"
+          href="/dashboard/gallery"
           className="hover:text-emerald-500 transition flex items-center gap-2"
         >
           <PiSelectionAllBold size={18} /> Showcase

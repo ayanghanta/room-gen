@@ -1,14 +1,63 @@
+"use client";
 import BackToHomeButton from "@/components/buttons/BackToHomeButton";
+import ButtonLoader from "@/components/buttons/ButtonLoader";
 import Link from "next/link";
+import { useState } from "react";
+import toast from "react-hot-toast";
 import {
+  PiArrowRightBold,
   PiEnvelopeSimpleBold,
   PiLockKeyBold,
-  PiArrowRightBold,
-  PiArrowLeftBold,
-  PiGoogleLogoBold,
 } from "react-icons/pi";
 
-function page() {
+function Page() {
+  const [loading, setLoading] = useState(false);
+
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      setLoading(true);
+
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        toast.error(data.message || "Login failed");
+        return;
+      }
+
+      toast.success("Welcome back!");
+      setFormData({
+        email: "",
+        password: "",
+      });
+      window.location.href = "/dashboard";
+    } catch (error) {
+      toast.error("Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <div className="min-h-screen bg-[#F9FBFA] flex items-center justify-center p-6 relative overflow-hidden text-[#2D3436]">
       <div className="absolute -top-24 -left-24 w-96 h-96 bg-emerald-100 rounded-full blur-3xl opacity-40"></div>
@@ -19,7 +68,7 @@ function page() {
 
         <div className="bg-white rounded-[40px] p-10 shadow-2xl shadow-emerald-900/5 border border-emerald-50 relative overflow-hidden">
           {/* Accent Line at the top */}
-          <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-500 to-lime-400"></div>
+          <div className="absolute top-0 left-0 w-full h-2 bg-linear-to-r from-emerald-500 to-lime-400"></div>
 
           {/* Header */}
           <div className="text-center mb-10 mt-2">
@@ -35,7 +84,8 @@ function page() {
           </div>
 
           {/* Form */}
-          <form className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {" "}
             {/* Email Field */}
             <div className="space-y-2">
               <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-2">
@@ -46,13 +96,15 @@ function page() {
                   <PiEnvelopeSimpleBold size={20} />
                 </div>
                 <input
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
                   type="email"
                   placeholder="hello@roomgen.com"
                   className="w-full bg-emerald-50/30 border border-emerald-100 text-[#064E3B] text-sm rounded-2xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 block p-4 pl-12 outline-none transition-all placeholder:text-slate-300"
                 />
               </div>
             </div>
-
             {/* Password Field */}
             <div className="space-y-2">
               <div className="flex justify-between items-center px-2">
@@ -72,32 +124,41 @@ function page() {
                 </div>
                 <input
                   type="password"
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
                   placeholder="••••••••"
                   className="w-full bg-emerald-50/30 border border-emerald-100 text-[#064E3B] text-sm rounded-2xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 block p-4 pl-12 outline-none transition-all placeholder:text-slate-300"
                 />
               </div>
             </div>
-
             {/* Login Button */}
             <button
               type="submit"
+              disabled={loading}
               className="w-full bg-[#064E3B] text-white font-black py-4 rounded-2xl hover:bg-emerald-800 hover:scale-[1.01] transition-all uppercase tracking-widest text-sm shadow-xl shadow-emerald-900/10 flex items-center justify-center gap-3 mt-8 group"
             >
-              Sign In{" "}
-              <PiArrowRightBold
-                size={18}
-                className="group-hover:translate-x-1 transition-transform"
-              />
+              {loading ? (
+                <ButtonLoader />
+              ) : (
+                <>
+                  Sign In
+                  <PiArrowRightBold
+                    size={18}
+                    className="group-hover:translate-x-1 transition-transform"
+                  />
+                </>
+              )}
             </button>
           </form>
 
           {/* Social Divider */}
           <div className="relative my-8 flex items-center">
-            <div className="flex-grow border-t border-emerald-100"></div>
-            <span className="flex-shrink mx-4 text-[10px] font-bold text-slate-300 uppercase tracking-widest">
+            <div className="grow border-t border-emerald-100"></div>
+            <span className="shrink mx-4 text-[10px] font-bold text-slate-300 uppercase tracking-widest">
               Or continue with
             </span>
-            <div className="flex-grow border-t border-emerald-100"></div>
+            <div className="grow border-t border-emerald-100"></div>
           </div>
 
           {/* Footer Link */}
@@ -116,4 +177,4 @@ function page() {
   );
 }
 
-export default page;
+export default Page;

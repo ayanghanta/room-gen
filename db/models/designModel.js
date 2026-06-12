@@ -1,0 +1,50 @@
+import mongoose from "mongoose";
+
+const DesignSchema = new mongoose.Schema(
+  {
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+
+    generations: [
+      {
+        baseImage: {
+          type: String,
+          required: true,
+        },
+
+        generatedImage: {
+          type: String,
+          required: true,
+        },
+
+        tokenCost: {
+          type: Number,
+          default: 0,
+        },
+
+        style: {
+          type: String,
+          default: "",
+        },
+
+        prompt: {
+          type: String,
+          default: "",
+        },
+
+        createdAt: {
+          type: Date,
+          default: Date.now,
+        },
+      },
+    ],
+  },
+  {
+    timestamps: true,
+  },
+);
+
+export default mongoose.models.Design || mongoose.model("Design", DesignSchema);
