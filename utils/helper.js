@@ -15,11 +15,18 @@ export function base64ToBlobUrl(base64) {
   return URL.createObjectURL(blob);
 }
 
-export function generateDesignSet({ baseImage, image, customPromt }) {
+export function generateDesignSet({
+  baseImage,
+  generatedImage = "",
+  customPrompt = "",
+}) {
   return {
-    baseImage,
     setId: uuidv4(),
-    image,
-    customPromt: customPromt || "",
+    baseImage,
+    generatedImage,
+    customPrompt,
+    tokenCost: 0,
+    status: "generating",
+    createdAt: Date.now(),
   };
 }

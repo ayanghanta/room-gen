@@ -22,7 +22,7 @@ const s3 = new S3Client({
 
 export async function uploadImageToBucketAction({ base64Image }) {
   if (!base64Image) return { success: false, message: "Provide the image" };
-
+  console.log("hello");
   try {
     const cleanBase64 = base64Image.replace(/^data:image\/\w+;base64,/, "");
     const imageBuffer = Buffer.from(cleanBase64, "base64");

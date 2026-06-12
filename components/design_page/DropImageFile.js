@@ -1,9 +1,37 @@
+"use client";
 import { PiUploadSimpleBold, PiXCircleDuotone } from "react-icons/pi";
 import { useDropzone } from "react-dropzone";
+import toast from "react-hot-toast";
+import { uploadImageFileToBucketAction } from "@/actions/uploadFileAction";
+import { useDesignRoom } from "@/lib/context/DesignsRoomContext";
 
 function DropImageFile({ baseImage, setBaseImage }) {
-  function onDrop(accepetedFile) {
+  const { dispatch } = useDesignRoom();
+
+  async function onDrop(accepetedFile) {
     setBaseImage(accepetedFile[0]);
+    const toastId = toast.loading("Uploading room image...");
+
+    if (!accepetedFile[0]) return;
+
+    const result = await uploadImageFileToBucketAction(accepetedFile[0]);
+
+    if (!result.success) {
+      toast.error(result.message, {
+        id: toastId,
+      });
+
+      return;
+    }
+
+    toast.success("Image uploaded!", {
+      id: toastId,
+    });
+
+    dispatch({
+      type: "designRoom/setBaseImage",
+      payload: { url: result.photoUrl },
+    });
   }
   function deleteBaseImage() {
     setBaseImage(null);

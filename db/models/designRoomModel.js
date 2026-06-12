@@ -14,7 +14,10 @@ const DesignSchema = new mongoose.Schema(
           type: String,
           required: true,
         },
-
+        setId: {
+          type: String,
+          required: true,
+        },
         generatedImage: {
           type: String,
           required: true,
@@ -47,4 +50,5 @@ const DesignSchema = new mongoose.Schema(
   },
 );
 
-export default mongoose.models.Design || mongoose.model("Design", DesignSchema);
+export default mongoose.models.DesignRoom ||
+  mongoose.model("DesignRoom", DesignSchema);

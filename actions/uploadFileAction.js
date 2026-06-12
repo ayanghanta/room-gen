@@ -2,12 +2,6 @@
 
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 
-console.log(
-  process.env.R2_ACCESS_KEY_ID,
-  process.env.R2_SECRET_ACCESS_KEY,
-  process.env.R2_ENDPOINT,
-);
-
 const s3 = new S3Client({
   region: "auto",
   endpoint: process.env.R2_ENDPOINT,
@@ -15,38 +9,48 @@ const s3 = new S3Client({
     accessKeyId: process.env.R2_ACCESS_KEY_ID,
     secretAccessKey: process.env.R2_SECRET_ACCESS_KEY,
   },
-  maxAttempts: 3,
 });
 
-// FIXME: AUTH: THERE IS NO AUTH
-
-export async function uploadImageToBucketAction({ formData }) {
-  if (!formData) return { success: false, message: "Provide the image" };
+export async function uploadImageFileToBucketAction(file) {
+  if (!file) {
+    return {
+      success: false,
+      message: "Please provide an image",
+    };
+  }
 
   try {
-    const cleanBase64 = base64Image.replace(/^data:image\/\w+;base64,/, "");
-    const imageBuffer = Buffer.from(cleanBase64, "base64");
-    const fileName = `room-gen-${Date.now()}-${Math.floor(Math.random() * 10000)}.png`;
+    const bytes = await file.arrayBuffer();
 
-    const command = new PutObjectCommand({
-      Bucket: process.env.R2_BUCKET_NAME,
-      Key: fileName,
-      Body: imageBuffer,
-      ContentType: "image/png",
-      ACL: "public-read",
-    });
+    const buffer = Buffer.from(bytes);
 
-    await s3.send(command);
+    const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
 
-    const publicUrl = `https://${process.env.R2_PUBLIC_HOST}/${fileName}`;
+    const fileName = `base-${Date.now()}-${Math.floor(
+      Math.random() * 10000,
+    )}.${extension}`;
 
-    return { success: true, photoUrl: publicUrl };
-  } catch (err) {
-    console.log(err.message);
+    await s3.send(
+      new PutObjectCommand({
+        Bucket: process.env.R2_BUCKET_NAME,
+        Key: fileName,
+        Body: buffer,
+        ContentType: file.type,
+      }),
+    );
+
+    const photoUrl = `https://${process.env.R2_PUBLIC_HOST}/${fileName}`;
+
+    return {
+      success: true,
+      photoUrl,
+    };
+  } catch (error) {
+    console.log(error);
 
     return {
       success: false,
-      message: "Image upload failed — try again in a moment.",
+      message: "Image upload failed",
     };
   }
 }

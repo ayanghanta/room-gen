@@ -10,10 +10,12 @@ import DropImageFile from "./DropImageFile";
 import toast from "react-hot-toast";
 import { generateNewDesignAction } from "@/actions/generateNewDesignAction";
 import ButtonLoader from "../buttons/ButtonLoader";
-import { readPreImageAction } from "@/actions/readPreImageAction";
 import { uploadImageToBucketAction } from "@/actions/uploadImageToBucketAction";
+import { useDesignRoom } from "@/lib/context/DesignsRoomContext";
+import saveGenerationAction from "@/actions/saveGenerationAction";
+import { generateDesignSet } from "@/utils/helper";
 
-function DesignControlSection({ setGenImage, updateGenImageSet }) {
+function DesignControlSection({ designId }) {
   const [baseImage, setBaseImage] = useState(null);
   const [selectedRoomType, setSelectedRoomType] = useState(ROOM_TYPES[0]);
   const [selectedRoomAesthetic, setSelectedRoomAesthetic] = useState(
@@ -21,8 +23,18 @@ function DesignControlSection({ setGenImage, updateGenImageSet }) {
   );
   const [selectedColorTone, setSelectedColorTone] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
+  const { state, dispatch } = useDesignRoom();
 
   async function handleGenerateDesign() {
+    const generation = generateDesignSet({
+      baseImage: state.baseImageUrl,
+      customPrompt: "",
+    });
+    dispatch({
+      type: "designRoom/addGeneration",
+      payload: generation,
+    });
+
     if (!baseImage) return toast.error("Upload Your Room Image !");
     try {
       setIsGenerating(true);
@@ -36,18 +48,34 @@ function DesignControlSection({ setGenImage, updateGenImageSet }) {
 
       if (!res.success) return toast.error(res.message);
 
-      const { image } = res;
-      const setId = setGenImage(image);
+      const { image: generatedBase64 } = res;
 
       const uploadRes = await uploadImageToBucketAction({
-        base64Image: image,
+        base64Image: generatedBase64,
       });
-
-      // console.log("Upload", uploadRes);
 
       if (!uploadRes.success) return toast.error(uploadRes.message);
 
-      updateGenImageSet({ setId, imageUrl: uploadRes.photoUrl });
+      dispatch({
+        type: "designRoom/updateGeneration",
+        payload: {
+          id: generation.setId,
+          data: {
+            generatedImage: uploadRes.photoUrl,
+            status: "completed",
+          },
+        },
+      });
+
+      // save to db
+      await saveGenerationAction({
+        designId,
+        baseImage: state.baseImageUrl,
+        generatedImage: uploadRes.photoUrl,
+        tokenCost: 15,
+        style: selectedRoomAesthetic,
+        prompt: "",
+      });
     } catch (err) {
     } finally {
       setIsGenerating(false);
