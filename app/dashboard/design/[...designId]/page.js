@@ -1,6 +1,8 @@
 import DesignPageHeader from "@/components/design_page/DesignPageHeader";
+import DesignRoomStateInitializer from "@/components/DesignRoomStateInitializer";
 import DeisgnPageMainSection from "@/components/ui/DeisgnPageMainSection";
 import DesignRoomModel from "@/db/models/designRoomModel";
+import { DesignRoomProvider } from "@/lib/context/DesignsRoomContext";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -44,6 +46,7 @@ async function page({ params }) {
     <main className="flex-1 h-screen overflow-hidden bg-white flex flex-col antialiased text-[#2D3436]">
       <DesignPageHeader designRoomDetails={serializedData} />
       <DeisgnPageMainSection designId={designId} />
+      <DesignRoomStateInitializer initialData={serializedData} />
     </main>
   );
 }

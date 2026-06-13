@@ -14,6 +14,7 @@ import { uploadImageToBucketAction } from "@/actions/uploadImageToBucketAction";
 import { useDesignRoom } from "@/lib/context/DesignsRoomContext";
 import saveGenerationAction from "@/actions/saveGenerationAction";
 import { generateDesignSet } from "@/utils/helper";
+import { generateNewDesignActionTesting } from "@/actions/generateNewDesignActionForTesting";
 
 function DesignControlSection({ designId }) {
   const [baseImage, setBaseImage] = useState(null);
@@ -44,6 +45,11 @@ function DesignControlSection({ designId }) {
       formData.set("roomType", selectedRoomType);
       formData.set("roomAsethetic", selectedRoomAesthetic);
       formData.set("roomColorTone", selectedColorTone);
+
+      //NOTEME: FOR TESTING USE THIS SO THE AI CREDIS DOES NOT LOOSE
+      // const res = await generateNewDesignActionTesting(formData);
+
+      //NOTEME: FOR LIVE DEMO USE THIS SO THE AI CREDIS DOES NOT LOOSE
       const res = await generateNewDesignAction(formData);
 
       if (!res.success) return toast.error(res.message);

@@ -27,7 +27,9 @@ async function page() {
 
   if (!user) redirect("/login");
 
-  const designsRaw = await DesignRoomModel.find({ userId: user._id });
+  const designsRaw = await DesignRoomModel.find({ userId: user._id }).sort({
+    createdAt: -1,
+  });
   const designData = JSON.parse(JSON.stringify(designsRaw));
 
   return (
@@ -51,8 +53,12 @@ async function page() {
         </div>
       ) : (
         <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 auto-rows-max gap-8 p-8 overflow-y-auto">
-          {designData.map((design) => (
-            <DesignRoomCard key={design._id} design={design} />
+          {designData.map((design, i) => (
+            <DesignRoomCard
+              key={design._id}
+              design={design}
+              isLatest={i === 0}
+            />
           ))}
         </div>
       )}

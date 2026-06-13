@@ -6,6 +6,10 @@ const DesignSchema = new mongoose.Schema(
       type: String,
       default: "New Project",
     },
+    public: {
+      type: Boolean,
+      default: false,
+    },
     userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
