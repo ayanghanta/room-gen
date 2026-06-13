@@ -15,24 +15,26 @@ function DesignPreviewArea() {
 
   const genImages = state.generations || [];
 
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(
+    !genImages.length ? 0 : genImages.length - 1,
+  );
 
-  useEffect(() => {
-    if (genImages.length > 0) {
-      setCurrentIndex(genImages.length - 1);
-    }
-  }, [genImages]);
+  // useEffect(() => {
+  //   if (genImages.length > 0) {
+  //     setCurrentIndex(genImages.length - 1);
+  //   }
+  // }, [genImages]);
 
   const currentImageSet = genImages[currentIndex];
 
-  const image = currentImageSet?.generatedImage || currentImageSet?.image;
+  const currectGeneratedImage = currentImageSet?.generatedImage;
 
   return (
     <section className="flex-1 p-8 flex flex-col gap-6 overflow-y-auto bg-[#FBFBFC]">
       <div className="w-full max-w-4xl mx-auto aspect-video bg-white border border-slate-200 rounded-3xl flex items-center justify-center relative overflow-hidden shadow-sm">
-        {currentImageSet?.generatedImage ? (
+        {currectGeneratedImage ? (
           <img
-            src={image}
+            src={currectGeneratedImage}
             alt="Generated room design"
             className="w-full h-full object-cover"
           />
@@ -73,30 +75,6 @@ function DesignPreviewArea() {
           />
         </div>
       </div>
-
-      {genImages.length > 0 && (
-        <div className="w-full max-w-4xl mx-auto">
-          <div className="flex gap-3 overflow-x-auto pb-2">
-            {genImages.map((img, index) => (
-              <button
-                key={img.setId}
-                onClick={() => setCurrentIndex(index)}
-                className={`shrink-0 w-32 h-24 rounded-2xl overflow-hidden border-2 transition-all ${
-                  currentIndex === index
-                    ? "border-emerald-500"
-                    : "border-slate-200"
-                }`}
-              >
-                <img
-                  src={img.generatedImage}
-                  alt=""
-                  className="w-full h-full object-cover"
-                />
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
 
       <div className="w-full max-w-4xl mx-auto flex gap-3">
         <div className="flex-1 relative">

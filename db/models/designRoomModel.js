@@ -2,6 +2,10 @@ import mongoose from "mongoose";
 
 const DesignSchema = new mongoose.Schema(
   {
+    title: {
+      type: String,
+      default: "New Project",
+    },
     userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

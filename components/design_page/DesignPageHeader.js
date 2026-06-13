@@ -1,12 +1,15 @@
 "use client";
-function DesignPageHeader() {
+function DesignPageHeader({ designRoomDetails }) {
+  const { title } = designRoomDetails;
   return (
     <header className="h-16 px-8 flex items-center justify-between border-b border-slate-100 bg-white shrink-0">
       <div className="flex items-center gap-2">
         <div className="w-6 h-6 bg-[#064E3B] rounded-lg"></div>
-        <h1 className="text-sm font-black text-[#064E3B] uppercase tracking-tighter">
+        <h1 className="text-sm font-black text-[#064E3B] tracking-tighter">
           Studio{" "}
-          <span className="text-slate-400 font-medium">/ New Project</span>
+          <span className="text-slate-400 font-medium">
+            / {title || "New Design"}
+          </span>
         </h1>
       </div>
       <div className="flex items-center gap-6">

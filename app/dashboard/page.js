@@ -1,5 +1,7 @@
 import CreateNewDesignButton from "@/components/buttons/CreateNewDesignButton";
+import DesignRoomCard from "@/components/ui/DesignRoomCard";
 import EmptyDashboard from "@/components/ui/EmptyDashboard";
+import DesignRoomModel from "@/db/models/designRoomModel";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -21,12 +23,16 @@ async function page() {
   }
 
   const data = await response.json();
-
   const user = data.user;
 
+  if (!user) redirect("/login");
+
+  const designsRaw = await DesignRoomModel.find({ userId: user._id });
+  const designData = JSON.parse(JSON.stringify(designsRaw));
+
   return (
-    <main className="flex-1 flex flex-col overflow-hidden">
-      <header className="h-24 px-12 flex items-center justify-between shrink-0 bg-white/30 backdrop-blur-sm border-b border-emerald-50">
+    <main className="flex-1 h-full flex flex-col overflow-hidden bg-slate-50/50">
+      <header className="h-24 px-12 flex items-center justify-between shrink-0 bg-white border-b border-emerald-50">
         <div>
           <h1 className="text-2xl font-black text-[#064E3B] uppercase leading-none">
             Welcome <span className="text-amber-600">{user.name}</span>
@@ -39,9 +45,19 @@ async function page() {
         <CreateNewDesignButton />
       </header>
 
-      {/* Content Container */}
-      <EmptyDashboard />
+      {designData.length === 0 ? (
+        <div className="flex-1 flex items-center justify-center p-8">
+          <EmptyDashboard />
+        </div>
+      ) : (
+        <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 auto-rows-max gap-8 p-8 overflow-y-auto">
+          {designData.map((design) => (
+            <DesignRoomCard key={design._id} design={design} />
+          ))}
+        </div>
+      )}
     </main>
   );
 }
+
 export default page;
