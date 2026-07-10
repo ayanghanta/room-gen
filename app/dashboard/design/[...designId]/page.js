@@ -2,6 +2,7 @@ import DesignPageHeader from "@/components/design_page/DesignPageHeader";
 import DesignRoomStateInitializer from "@/components/DesignRoomStateInitializer";
 import DeisgnPageMainSection from "@/components/ui/DeisgnPageMainSection";
 import DesignRoomModel from "@/db/models/designRoomModel";
+import connectDB from "@/lib/connectDB";
 import { DesignRoomProvider } from "@/lib/context/DesignsRoomContext";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
