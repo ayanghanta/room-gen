@@ -11,6 +11,8 @@ async function page({ params }) {
 
   const cookieStore = await cookies();
 
+  await connectDB();
+
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_APP_URL}/api/auth/me`,
     {
