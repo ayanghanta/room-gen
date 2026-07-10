@@ -2,6 +2,7 @@ import CreateNewDesignButton from "@/components/buttons/CreateNewDesignButton";
 import DesignRoomCard from "@/components/ui/DesignRoomCard";
 import EmptyDashboard from "@/components/ui/EmptyDashboard";
 import DesignRoomModel from "@/db/models/designRoomModel";
+import connectDB from "@/lib/connectDB";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -26,6 +27,8 @@ async function page() {
   const user = data.user;
 
   if (!user) redirect("/login");
+
+  await connectDB();
 
   const designsRaw = await DesignRoomModel.find({ userId: user._id }).sort({
     createdAt: -1,
